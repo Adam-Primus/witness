@@ -1,0 +1,35 @@
+:root{--ink:#e9e2d0;--night:#14161f;--paper:#f1e9d6;--text:#25222c;--red:#a3342b;--glow:#f2c14e}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{background:var(--night)}
+body{margin:0;min-height:100vh;background:radial-gradient(circle at 50% 0,#2a2f45,var(--night) 900px);color:var(--ink);font:18px/1.6 Georgia,"Times New Roman",serif}
+main{max-width:640px;margin:auto;padding:32px 18px 80px}
+header{text-align:center}
+h1{font-size:2.6rem;margin:.2em 0 0;letter-spacing:.04em}
+.sub{margin:0;font-style:italic;opacity:.8}
+.stamp{display:inline-block;border:2px solid var(--red);color:#e0786d;padding:0 10px;transform:rotate(-4deg);font:bold .8rem/1.8 "Courier New",monospace;text-transform:uppercase}
+#window{display:grid;grid-template-columns:repeat(2,36px);gap:5px;width:max-content;margin:18px auto;padding:5px;border:2px solid var(--ink);border-radius:40px 40px 2px 2px}
+#window i{height:36px;background:#222738;transition:.8s}
+#window i:nth-child(-n+2){border-radius:36px 0 0 0}#window i:nth-child(2){border-radius:0 36px 0 0}
+#window i.lit{background:var(--glow);box-shadow:0 0 18px var(--glow)}
+.sheet,#levels li,.note{background:var(--paper);color:var(--text);border-radius:4px;padding:18px 20px;margin:14px 0;box-shadow:0 8px 24px #0006}
+ol{list-style:none;padding:0}
+#levels h2{margin:0 0 6px;font-size:1.1rem}
+#levels li.locked{opacity:.35;padding:10px 20px}
+#levels li.done{border-left:6px solid var(--red)}
+input{width:100%;font:1rem "Courier New",monospace;padding:10px;border:0;border-bottom:2px solid var(--text);background:#fff8;color:var(--text)}
+button{font:inherit;font-size:.95rem;margin:10px 8px 0 0;padding:6px 16px;border:1px solid var(--text);background:var(--text);color:var(--paper);border-radius:3px;cursor:pointer}
+button.quiet{background:none;color:var(--text)}
+:focus-visible{outline:3px solid var(--glow);outline-offset:2px}
+.msg{color:var(--red);margin:8px 0 0;min-height:1em}
+.hint{font-style:italic;margin:10px 0 0}
+.intro{text-align:center;font-style:italic}
+#reveal{text-align:center}
+.line{font-size:1.3rem;animation:in 1.2s both}
+.note{text-align:left;white-space:pre-wrap;animation:in 1.2s both}
+.note img{max-width:100%;display:block}
+@keyframes in{from{opacity:0;transform:translateY(14px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.clue{font:1rem/1.7 "Courier New",monospace;white-space:pre-wrap;background:#0000000d;padding:10px 12px;margin:10px 0}
+.go{color:var(--glow)}
