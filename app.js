@@ -23,9 +23,9 @@ const refreshKeys = () => new Promise(done => {
 async function showHint(i, box) {
   await refreshKeys();
   const key = (window.KEYS[i] || '').trim();
-  if (!key) { box.textContent = `Hint ${i+1} is locked. Ask for it, complete your dare, then press the button again in a few minutes.`; return }
+  if (!key) { box.textContent = `Hint ${i+1} is locked. Ask for it to Adam, complete a dare, then press the button again in a few minutes.`; return }
   try { box.textContent = await open(D.hints[i], key, 'hint' + i) }
-  catch { box.textContent = 'That key did not fit. Tell your friend.' }
+  catch { box.textContent = 'That key did not fit. Tell Adam.' }
 }
 
 let pass = '';
@@ -34,7 +34,7 @@ $('#gate').onsubmit = async e => {
   pass = norm($('#gateInput').value);
   let list;
   try { list = JSON.parse(await open(D.witnesses, pass, 'gate')) }
-  catch { $('#gate .msg').textContent = 'Not quite. Try again.'; return }
+  catch { $('#gate .msg').textContent = 'Not the right answer. Try again.'; return }
   $('#gate').hidden = true; $('#case').hidden = false;
   $('#levels').replaceChildren(...list.map((w, i) => {
     const hint = el('p', { className:'hint', role:'status' });
