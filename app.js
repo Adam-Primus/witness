@@ -36,7 +36,7 @@ $('#gate').onsubmit = async e => {
   try { list = JSON.parse(await open(D.witnesses, pass, 'gate')) }
   catch { $('#gate .msg').textContent = 'Not the right answer. Try again.'; return }
   $('#gate').hidden = true; $('#case').hidden = false;
-  fetch('https://ntfy.sh/case3112-k7qx92mfa', { method:'POST', body:'She passed the gate' }).catch(() => {});
+  fetch('https://ntfy.sh/case3112-jsb3jd83bd72b', { method:'POST', body:'She passed the gate' }).catch(() => {});
   $('#levels').replaceChildren(...list.map((w, i) => {
     const hint = el('p', { className:'hint', role:'status' });
     const li = el('li', {}, el('h2', { textContent:`Witness ${i+1}: ${w.title}` }), el('p', { textContent:w.text }));
